@@ -13,6 +13,18 @@ A lightweight, browser-based note-taking app built with plain **HTML, CSS, and J
 - **Colorful cards** — notes cycle through mint, sand, and coral pastel shades
 - **Responsive design** — layout adapts smoothly to smaller screens
 
+## Screenshots
+
+![App screenshot 1](img/Screenshot%202026-08-23%20at%204.03.04%20PM.png)
+
+![App screenshot 2](img/Screenshot%202026-08-23%20at%204.07.31%20PM.png)
+
+![App screenshot 3](img/Screenshot%202026-08-23%20at%204.07.33%20PM.png)
+
+![App screenshot 4](img/Screenshot%202026-08-23%20at%204.07.42%20PM.png)
+
+![App screenshot 5](img/Screenshot%202026-08-23%20at%204.08.35%20PM.png)
+
 ## Getting Started
 
 No build step or installation required.
