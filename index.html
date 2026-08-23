@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechX Note App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <header class="appHeader">
+            <h1>TechX Note App</h1>
+        </header>
+
+        <div class="headConatiner">
+            <input class="titleInput" type="text" placeholder="Note title">
+            <textarea class="myInput" placeholder="Write your note..."></textarea>
+             <p class="warn">Please enter a note to add........</p>
+            <button class="addNote" type="button" aria-label="Add note">
+                <img src="img/add.svg" alt="">
+            </button>
+        </div>
+
+        <section class="appBody">
+            <div class="noteCount">
+                <div class="count">
+                    <p class="numberOfNote">00</p>
+                    <span>Number of Notes</span>
+                </div>
+            </div>
+
+            <div class="notContainer">
+                
+               
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

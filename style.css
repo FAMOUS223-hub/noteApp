@@ -1,0 +1,328 @@
+:root {
+    --ink: #24313a;
+    --muted: #71808a;
+    --paper: #fffdf8;
+    --surface: rgba(255, 255, 255, 0.78);
+    --line: #dfe5df;
+    --mint: #cfe8d7;
+    --coral: #f3b29f;
+    --shadow: 0 24px 60px rgba(48, 62, 55, 0.12);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+   font-family: "Roboto", sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(243, 178, 159, 0.28), transparent 28rem),
+        radial-gradient(circle at 92% 86%, rgba(207, 232, 215, 0.5), transparent 30rem),
+        var(--paper);
+}
+
+main {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 5.5rem) clamp(1rem, 5vw, 4rem);
+}
+
+.headConatiner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    width: min(100%, 70rem);
+    margin: 0 auto 2.75rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    overflow: hidden;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(255, 253, 248, 0.72));
+    border: 1px solid rgba(223, 229, 223, 0.9);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.headConatiner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--coral) 0%, #eccfa9 45%, var(--mint) 100%);
+}
+
+.headConatiner:focus-within {
+    transform: translateY(-2px);
+    border-color: #a9cbb4;
+    box-shadow: 0 30px 70px rgba(48, 62, 55, 0.16);
+}
+
+.titleInput,
+.myInput {
+    grid-column: 1 / -1;
+    width: 100%;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    outline: none;
+    box-shadow: inset 0 1px 2px rgba(48, 62, 55, 0.04);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.titleInput::placeholder,
+.myInput::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.titleInput {
+    padding: 0.9rem 1.15rem;
+   font-family: "Roboto", sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.myInput {
+    min-height: 10rem;
+    padding: 1rem 1.15rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    resize: vertical;
+}
+
+.titleInput:focus,
+.myInput:focus {
+    background: #ffffff;
+    border-color: #8db99a;
+    box-shadow: 0 0 0 4px rgba(141, 185, 154, 0.16);
+}
+
+.addNote {
+    grid-column: 2;
+    justify-self: end;
+    align-self: end;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.8rem;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f6c1af, var(--coral));
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(172, 97, 76, 0.24);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.addNote img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.addNote:hover,
+.addNote:focus-visible {
+    filter: brightness(1.04);
+    transform: translateY(-3px) rotate(4deg);
+    box-shadow: 0 16px 28px rgba(172, 97, 76, 0.32);
+}
+
+.addNote:focus-visible {
+    outline: 3px solid rgba(141, 185, 154, 0.55);
+    outline-offset: 3px;
+}
+
+.addNote:active {
+    transform: translateY(-1px) scale(0.95);
+}
+
+.appBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid rgba(223, 229, 223, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.notContainer {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    min-width: 0;
+}
+
+.note {
+    min-height: 10rem;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+    background: var(--mint);
+    border-radius: 0.9rem;
+    box-shadow: 0 8px 18px rgba(48, 62, 55, 0.08);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.noteHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.deleteNote {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.45rem;
+    border: 0;
+    border-radius: 0.5rem;
+    color: #824d45;
+    background: rgba(255, 255, 255, 0.42);
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.deleteNote img {
+    width: 100%;
+    height: 100%;
+}
+
+.deleteNote:hover,
+.deleteNote:focus-visible {
+    color: white;
+    background: #b85e51;
+    transform: scale(1.08);
+}
+
+.note:nth-child(3n + 2) {
+    background: #f9dfb8;
+}
+
+.note:nth-child(3n) {
+    background: #f4c8c0;
+}
+
+.note:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 24px rgba(48, 62, 55, 0.13);
+}
+
+.note h1 {
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.note ul {
+    color: #48565c;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.note li {
+    margin-left: 1.1rem;
+}
+
+.noteCount {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    min-height: 10rem;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: var(--ink);
+    border-radius: 1rem;
+    color: white;
+}
+
+.count p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.numberOfNote{
+    text-align: center;
+}
+.warn{
+    background-color: rgb(156, 2, 2);
+    padding: 15px;
+    border-radius: 7px;
+    color:white;
+    display: none;
+}
+@media (max-width: 760px) {
+.appHeader {
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.appHeader h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    letter-spacing: 0.01em;
+}
+
+.headConatiner {
+        padding: 1.1rem;
+        border-radius: 1.15rem;
+    }
+
+    .titleInput {
+        font-size: 1.02rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .myInput {
+        min-height: 7rem;
+        font-size: 0.95rem;
+    }
+
+    .addNote {
+        width: 3.25rem;
+        height: 3.25rem;
+        padding: 0.75rem;
+    }
+
+    .appBody {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .noteCount {
+        grid-column: 1;
+        grid-row: auto;
+        align-self: auto;
+        min-height: 6rem;
+        height: auto;
+        order: -1;
+    }
+
+    .notContainer {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .count p {
+        font-size: 3rem;
+    }
+}
